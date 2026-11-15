@@ -97,6 +97,8 @@ npm install
 
 ### 2. Initialisation des fichiers d'environnements :
 
+Initialiser les fichiers d'environnements front-end (_.env.development_, _.env.production_) et back-end (_.env_, _.env.production_) avec la commande suivante :
+
 ```
 npm run init:env
 ```
@@ -135,23 +137,13 @@ UPDATE users SET created_by = id WHERE login = 'admin';
 
 ### 4. Configuration du back-end
 
-Configurer le fichier _.env_ dans le dossier api avec vos identifiants de base de données locale :
-
-```
-DB_HOST=localhost
-DB_PORT=
-DB_NAME=ndi_connect_db
-DB_USER=local_login
-DB_PASS=local_password
-FILES_DIR=../files
-ALLOWED_ORIGINS=http://localhost:5173
-```
+Configurer le fichier _.env_ dans le dossier api avec les identifiants de base de données locale et le domaine du site.
 
 ### 5. Lancement en développement
 
 <u>Back-end :</u>
 
-Déployer le dossier api sur votre serveur local PHP (ex: WAMP, XAMPP, etc.).
+Déployer le dossier api sur le serveur local PHP (ex: WAMP, XAMPP, etc.).
 
 <u>Front-end :</u>
 
@@ -162,17 +154,7 @@ npm run dev
 
 ### 6. Déploiement
 
-Configurer le fichier _.env.production_ dans le dossier api avec les identifiants de base de données de production :
-
-```
-DB_HOST=localhost
-DB_PORT=
-DB_NAME=ndi_connect_db
-DB_USER=prod_login
-DB_PASS=prod_password
-FILES_DIR=/server_path/files/ndi-connect
-ALLOWED_ORIGINS=http://ndi-connect.ddns.net,https://ndi-connect.ddns.net
-```
+Configurer le fichier _.env.production_ dans le dossier api avec les identifiants de base de données de production et le domaine du site.
 
 Utiliser ensuite le script PowerShell pour automatiser le déploiement : **deploy.ps1**. Dans une console lancer la commande puis faire le choix de version :
 
