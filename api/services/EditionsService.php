@@ -76,6 +76,7 @@ class EditionsService
             location: $edition->location,
             startDate: $edition->startDate,
             endDate: $edition->endDate,
+            picture: $edition->picture,
             playerCount: $edition->playerCount
         ), $editions);
     }

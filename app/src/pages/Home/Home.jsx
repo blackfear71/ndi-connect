@@ -8,7 +8,7 @@ import * as Yup from 'yup';
 import { of, switchMap } from 'rxjs';
 import { catchError, finalize, map, take } from 'rxjs/operators';
 
-import { Button, Spinner } from 'react-bootstrap';
+import { Button, Image, Spinner } from 'react-bootstrap';
 import { IoAddCircleOutline, IoCalendarNumberOutline, IoChevronBackOutline, IoLocationOutline } from 'react-icons/io5';
 
 import { EditionModal } from '../../components/modals';
@@ -334,6 +334,17 @@ const Home = () => {
                                             onClick={() => navigate(`/edition/${edition.id}`)}
                                             disabled={isSubmitting}
                                         >
+                                            {/* Image de fond */}
+                                            {edition.picture && (
+                                                <Image
+                                                    src={`${import.meta.env.VITE_API_URL}/serve-file/editions?file=${encodeURIComponent(edition.picture)}`}
+                                                    alt=""
+                                                    aria-hidden="true"
+                                                    className="home-grid-btn-picture"
+                                                />
+                                            )}
+
+                                            {/* Lieu et nombre de participants */}
                                             <span className="home-grid-btn-label">{edition.location}</span>
                                             <span className="home-grid-btn-badge">
                                                 {t(edition.playerCount === 1 ? 'home.countPlayer' : 'home.countPlayers', {

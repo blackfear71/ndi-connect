@@ -35,6 +35,25 @@
     justify-content: flex-start !important;
     align-items: flex-start !important;
     min-width: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.home-grid-btn-location .home-grid-btn-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.home-grid-btn-location .home-grid-btn-label,
+.home-grid-btn-location .home-grid-btn-badge {
+    position: relative;
+    z-index: 1;
 }
 
 .home-grid-btn-year .home-grid-btn-label {
