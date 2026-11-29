@@ -3,17 +3,17 @@
     top: 60px;
     left: 0;
     width: 100vw;
-    max-height: calc(100vh - 89.5px); /* Navbar + footer = 60px + 29.5px */
+    max-height: calc(100vh - 90px); /* Navbar + footer = 60px + 30px */
     overflow: hidden;
     z-index: 0;
+    mask-image: linear-gradient(to bottom, var(--color-bg-black) 30%, transparent 100%);
 }
 
 .edition-picture {
+    display: block;
     width: 100vw;
     height: auto;
-    display: block;
     opacity: 0.8;
-    mask-image: linear-gradient(to bottom, var(--color-bg-black) 30%, transparent 100%);
 }
 
 .edition-title svg {
