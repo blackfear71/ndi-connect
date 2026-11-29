@@ -7,6 +7,10 @@ h1 {
     color: var(--color-text-white);
 }
 
+a {
+    text-decoration: none;
+}
+
 .required-star {
     color: var(--color-text-red);
     font-size: medium;

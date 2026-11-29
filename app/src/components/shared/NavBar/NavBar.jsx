@@ -159,10 +159,17 @@ const NavBar = () => {
     };
 
     return (
-        <nav className="d-flex align-items-center jusitfy-content-between gap-3 navbar-container">
-            {/* Logo */}
-            <Link to="/">
+        <nav className="d-flex align-items-center justify-content-between gap-2 navbar-container">
+            {/* Logo & titre */}
+            <Link to="/" className="d-flex align-items-center gap-2">
+                {/* Logo */}
                 <Image src={ndiConnectLogo} alt="ndi-connect" title={t('common.home')} className="navbar-logo" />
+
+                {/* Titre */}
+                <div className="d-flex flex-column navbar-title-container">
+                    <span className="navbar-title-1">{t('home.ndi')}</span>
+                    <span className="navbar-title-2">{t('home.connect')}</span>
+                </div>
             </Link>
 
             {/* Barre de recherche */}

@@ -154,6 +154,7 @@
     },
     "home": {
         "addEdition": "Ajouter une édition",
+        "connect": "CONNECT",
         "countEdition": "{{count}} édition",
         "countEditions": "{{count}} éditions",
         "countPlayer": "{{count}} participant",
@@ -161,6 +162,7 @@
         "creationEdition": "Edition créée",
         "editions": "Editions",
         "editionsTitle": "Editions {{year}}",
+        "ndi": "NDI",
         "noEdition": "Aucune édition"
     },
     "navbar": {
