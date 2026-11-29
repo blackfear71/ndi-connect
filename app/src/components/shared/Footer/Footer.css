@@ -1,18 +1,28 @@
-.footer {
+.footer-container {
     position: relative;
-    padding: 5px;
+    padding: 5px 20px;
     color: var(--color-text-secondary);
     font-size: small;
     background-color: var(--color-bg-white);
 }
 
+.footer-content
+{
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 .footer-text {
+    grid-column: 2;
     text-align: center;
 }
 
 .footer-language-toggle {
-    position: absolute;
-    right: 0;
+    grid-column: 3;
+    justify-self: end;
+    padding: 0;
     background-color: var(--color-bg-transparent);
     border: none;
     cursor: pointer;

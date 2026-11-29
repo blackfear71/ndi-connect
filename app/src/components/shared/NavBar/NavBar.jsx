@@ -159,71 +159,73 @@ const NavBar = () => {
     };
 
     return (
-        <nav className="d-flex align-items-center justify-content-between gap-2 navbar-container">
-            {/* Logo & titre */}
-            <Link to="/" className="d-flex align-items-center gap-2">
-                {/* Logo */}
-                <Image src={ndiConnectLogo} alt="ndi-connect" title={t('common.home')} className="navbar-logo" />
+        <nav className="navbar-container">
+            <div className="d-flex align-items-center justify-content-between gap-2 content-wrapper">
+                {/* Logo & titre */}
+                <Link to="/" className="d-flex align-items-center gap-2">
+                    {/* Logo */}
+                    <Image src={ndiConnectLogo} alt="ndi-connect" title={t('common.home')} className="navbar-logo" />
 
-                {/* Titre */}
-                <div className="d-flex flex-column navbar-title-container">
-                    <span className="navbar-title-1">{t('home.ndi')}</span>
-                    <span className="navbar-title-2">{t('home.connect')}</span>
-                </div>
-            </Link>
+                    {/* Titre */}
+                    <div className="d-flex flex-column navbar-title-container">
+                        <span className="navbar-title-1">{t('home.ndi')}</span>
+                        <span className="navbar-title-2">{t('home.connect')}</span>
+                    </div>
+                </Link>
 
-            {/* Barre de recherche */}
-            <SearchBar />
+                {/* Barre de recherche */}
+                <SearchBar />
 
-            {/* Connexion / menu déroulant */}
-            <div ref={dropdownRef}>
-                <div
-                    className="navbar-user-wrapper"
-                    onClick={() => (auth.isLoggedIn ? setShowDropdown(!showDropdown) : openCloseConnectionModal())}
-                >
-                    <FaUserCircle className="navbar-user" />
-                    {auth.isLoggedIn && <div className="navbar-user-connected"></div>}
-                </div>
+                {/* Connexion / menu déroulant */}
+                <div ref={dropdownRef}>
+                    <div
+                        className="navbar-user-wrapper"
+                        onClick={() => (auth.isLoggedIn ? setShowDropdown(!showDropdown) : openCloseConnectionModal())}
+                    >
+                        <FaUserCircle className="navbar-user" />
+                        {auth.isLoggedIn && <div className="navbar-user-connected"></div>}
+                    </div>
 
-                {auth.isLoggedIn && (
-                    <Dropdown show={showDropdown} align="end">
-                        {showDropdown && <div className="navbar-dropdown-triangle"></div>}
+                    {auth.isLoggedIn && (
+                        <Dropdown show={showDropdown} align="end">
+                            {showDropdown && <div className="navbar-dropdown-triangle"></div>}
 
-                        <Dropdown.Menu className="p-0 navbar-dropdown">
-                            {/* Identifiant connecté */}
-                            <Dropdown.Item className="p-2 navbar-dropdown-item">
-                                {t('navbar.connectedMessage')}
+                            <Dropdown.Menu className="p-0 navbar-dropdown">
+                                {/* Identifiant connecté */}
+                                <Dropdown.Item className="p-2 navbar-dropdown-item">
+                                    {t('navbar.connectedMessage')}
 
-                                <Badge pill bg="success" className="fs-6 ms-1">
-                                    {auth.login}
-                                </Badge>
-                            </Dropdown.Item>
+                                    <Badge pill bg="success" className="fs-6 ms-1">
+                                        {auth.login}
+                                    </Badge>
+                                </Dropdown.Item>
 
-                            {/* Paramètres */}
-                            <Dropdown.Item
-                                className="d-flex align-items-center p-2 navbar-dropdown-item"
-                                onClick={() => handleRedirect('settings')}
-                            >
-                                <IoSettingsOutline className="me-2" /> {t('navbar.settings')}
-                            </Dropdown.Item>
-
-                            {/* QR Codes */}
-                            {rights.isAdminOrSuperAdmin && (
+                                {/* Paramètres */}
                                 <Dropdown.Item
                                     className="d-flex align-items-center p-2 navbar-dropdown-item"
-                                    onClick={() => handleRedirect('qrcodes')}
+                                    onClick={() => handleRedirect('settings')}
                                 >
-                                    <LuQrCode className="me-2" /> {t('navbar.qrCodes')}
+                                    <IoSettingsOutline className="me-2" /> {t('navbar.settings')}
                                 </Dropdown.Item>
-                            )}
 
-                            {/* Déconnexion */}
-                            <Dropdown.Item className="d-flex align-items-center p-2 navbar-dropdown-item" onClick={handleSubmitLogout}>
-                                <IoLogOutOutline className="me-2" /> {t('navbar.disconnect')}
-                            </Dropdown.Item>
-                        </Dropdown.Menu>
-                    </Dropdown>
-                )}
+                                {/* QR Codes */}
+                                {rights.isAdminOrSuperAdmin && (
+                                    <Dropdown.Item
+                                        className="d-flex align-items-center p-2 navbar-dropdown-item"
+                                        onClick={() => handleRedirect('qrcodes')}
+                                    >
+                                        <LuQrCode className="me-2" /> {t('navbar.qrCodes')}
+                                    </Dropdown.Item>
+                                )}
+
+                                {/* Déconnexion */}
+                                <Dropdown.Item className="d-flex align-items-center p-2 navbar-dropdown-item" onClick={handleSubmitLogout}>
+                                    <IoLogOutOutline className="me-2" /> {t('navbar.disconnect')}
+                                </Dropdown.Item>
+                            </Dropdown.Menu>
+                        </Dropdown>
+                    )}
+                </div>
             </div>
 
             {/* Modale de connexion */}

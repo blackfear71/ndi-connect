@@ -143,7 +143,7 @@ Configurer le fichier _.env_ dans le dossier api avec les identifiants de base d
 
 <u>Back-end :</u>
 
-Déployer le dossier api sur le serveur local PHP (ex: WAMP, XAMPP, etc.).
+Déployer le dossier api sur le serveur local PHP (ex : WAMP, XAMPP...).
 
 <u>Front-end :</u>
 
@@ -200,7 +200,9 @@ Pour toute question ou suggestion, n'hésitez pas à ouvrir une issue sur GitHub
 
 ## Documentation
 
-[Vite](https://vite.dev/)  
-[Guide / Getting Started](https://vite.dev/guide/)  
-[Configuration](https://vite.dev/config/)  
+[Vite](https://vite.dev/)
+[Guide / Getting Started](https://vite.dev/guide/)
+[Configuration](https://vite.dev/config/)
 [React documentation](https://reactjs.org/)
+[React-Bootstrap](https://react-bootstrap.netlify.app/)
+[React Icons](https://react-icons.github.io/react-icons/)

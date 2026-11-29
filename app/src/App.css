@@ -18,6 +18,12 @@ a {
     line-height: 1;
 }
 
+.content-wrapper {
+    width: 100%;
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+}
+
 /* Couleurs */
 .gold {
     color: var(--color-text-gold) !important;

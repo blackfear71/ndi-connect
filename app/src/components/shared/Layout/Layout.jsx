@@ -15,7 +15,9 @@ const Layout = () => {
 
             {/* Contenu */}
             <main className="layout-main">
-                <Outlet />
+                <div className="content-wrapper">
+                    <Outlet />
+                </div>
             </main>
 
             {/* Pied de page */}
