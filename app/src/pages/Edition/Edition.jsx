@@ -9,7 +9,7 @@ import { combineLatest, forkJoin, of, switchMap } from 'rxjs';
 import { catchError, finalize, map, take } from 'rxjs/operators';
 
 import { Button, Image, Spinner, Tab, Tabs } from 'react-bootstrap';
-import { FaComputer } from 'react-icons/fa6';
+import { FaComputer, FaStar } from 'react-icons/fa6';
 import { LuQrCode } from 'react-icons/lu';
 
 import { EditionAbout, EditionGifts, EditionPlayers } from '../../components/features';
@@ -36,6 +36,7 @@ const initialEditionValues = {
     picture: null,
     pictureAction: null,
     theme: '',
+    description: '',
     challenge: ''
 };
 const initialGiftValues = {
@@ -373,6 +374,7 @@ const Edition = () => {
                 picture: edition.picture,
                 pictureAction: null,
                 theme: edition.theme,
+                description: edition.description,
                 challenge: edition.challenge
             });
         }
@@ -1169,7 +1171,7 @@ const Edition = () => {
                 </div>
             ) : (
                 <>
-                    {/* Thème */}
+                    {/* Image */}
                     {edition?.picture && (
                         <div className="edition-picture-wrapper">
                             <Image
@@ -1188,7 +1190,7 @@ const Edition = () => {
                         {/* Edition */}
                         {edition && (
                             <>
-                                {/* Titre & QR Code*/}
+                                {/* Titre, thème & QR Code*/}
                                 <h1 className="d-flex align-items-center justify-content-between gap-2 edition-title">
                                     {/* Titre */}
                                     <span className="d-flex align-items-center gap-2">
@@ -1214,6 +1216,14 @@ const Edition = () => {
                                         <LuQrCode size={30} />
                                     </Button>
                                 </h1>
+
+                                {/* Thème */}
+                                {edition.theme && (
+                                    <div className="d-flex align-items-center gap-2 mb-2 mx-auto rounded edition-title-badge">
+                                        <FaStar size={16} />
+                                        {edition.theme}
+                                    </div>
+                                )}
 
                                 {/* Onglets */}
                                 <Tabs variant="underline" defaultActiveKey="players" id="edition-tabs" className="mb-3 page-tabs" justify>

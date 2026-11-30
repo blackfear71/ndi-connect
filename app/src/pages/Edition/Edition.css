@@ -16,8 +16,25 @@
     opacity: 0.8;
 }
 
-.edition-title svg {
+.edition-title-badge {
+    width: fit-content;
+    max-width: 80%;
+    line-height: 1.5;
+    background-color: var(--color-transparent-bg-badge);
+    backdrop-filter: blur(4px);
+    color: var(--color-text-white);
+    font-size: medium;
+    font-weight: 600;
+    padding: 4px 10px;
+}
+
+.edition-title svg,
+.edition-title-badge svg {
     flex-shrink: 0;
+}
+
+.edition-title-badge svg {
+    color: var(--color-bg-icon);
 }
 
 .edition-title-button {

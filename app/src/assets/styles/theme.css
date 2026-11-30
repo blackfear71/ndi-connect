@@ -47,5 +47,6 @@
     --color-text-tab: #fdd343;
 
     /* Transparent */
+    --color-transparent-bg-badge: rgba(255, 255, 255, 0.15);
     --color-transparent-border-input: rgba(13, 110, 253, 0.25);
 }

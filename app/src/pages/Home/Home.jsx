@@ -31,6 +31,7 @@ const initialEditionValues = {
     picture: null,
     pictureAction: null,
     theme: '',
+    description: '',
     challenge: ''
 };
 
@@ -346,7 +347,7 @@ const Home = () => {
 
                                             {/* Lieu et nombre de participants */}
                                             <span className="home-grid-btn-label">{edition.location}</span>
-                                            <span className="home-grid-btn-badge">
+                                            <span className="rounded home-grid-btn-badge">
                                                 {t(edition.playerCount === 1 ? 'home.countPlayer' : 'home.countPlayers', {
                                                     count: edition.playerCount
                                                 })}
@@ -366,7 +367,7 @@ const Home = () => {
                                             disabled={isSubmitting}
                                         >
                                             <span className="home-grid-btn-label">{year.year}</span>
-                                            <span className="home-grid-btn-badge">
+                                            <span className="rounded home-grid-btn-badge">
                                                 {t(year.editions.length === 1 ? 'home.countEdition' : 'home.countEditions', {
                                                     count: year.editions.length
                                                 })}

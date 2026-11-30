@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button, Form, Modal } from 'react-bootstrap';
-import { FaFlagCheckered, FaRegClock, FaScroll, FaWandMagicSparkles } from 'react-icons/fa6';
+import { FaFlagCheckered, FaRegClock, FaScroll, FaStar, FaWandMagicSparkles } from 'react-icons/fa6';
 import { IoCalendarNumberOutline, IoImageOutline, IoLocationOutline } from 'react-icons/io5';
 
 import { DateInput, PictureInput, TextareaInput, TextInput, TimeInput } from '../../../components/inputs';
@@ -153,16 +153,28 @@ const EditionModal = ({ formData, modalOptions, setModalOptions, onClose, isSubm
                             </div>
                         </div>
 
-                        {/* Thème & défi*/}
+                        {/* Thème, description & défi*/}
                         <div className="modal-group">
                             <div className="modal-group-content gap-2">
                                 {/* Thème */}
-                                <TextareaInput
+                                <TextInput
                                     title={t('edition.theme')}
-                                    icon={<FaScroll />}
-                                    name={'theme'}
+                                    icon={<FaStar />}
+                                    name="theme"
                                     placeholder={t('edition.theme')}
                                     value={formData.values.theme}
+                                    onChange={formData.handleChange}
+                                    error={formData.submitCount > 0 && formData.errors.theme}
+                                    maxLength={255}
+                                />
+
+                                {/* Description */}
+                                <TextareaInput
+                                    title={t('edition.description')}
+                                    icon={<FaScroll />}
+                                    name={'description'}
+                                    placeholder={t('edition.description')}
+                                    value={formData.values.description}
                                     onChange={formData.handleChange}
                                 />
 

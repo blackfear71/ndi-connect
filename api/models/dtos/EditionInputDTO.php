@@ -16,6 +16,7 @@ class EditionInputDTO
         public readonly ?string $picture       = null,
         public readonly ?string $pictureAction = null,
         public readonly ?string $theme         = null,
+        public readonly ?string $description   = null,
         public readonly ?string $challenge     = null
     ) {}
 
@@ -32,6 +33,7 @@ class EditionInputDTO
             picture: $data['picture'] ?? null,
             pictureAction: $data['pictureAction'] ?? null,
             theme: $data['theme'] ?? null,
+            description: $data['description'] ?? null,
             challenge: $data['challenge'] ?? null
         );
     }

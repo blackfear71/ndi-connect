@@ -106,6 +106,7 @@
         "deleteGift": "Do you really want to delete the gift \"{{name}}\"?",
         "deletePlayer": "Do you really want to delete the participant \"{{name}}\"?",
         "deleteReward": "Do you really want to delete the gift \"{{gift}}\" from the participant \"{{player}}\"?",
+        "description": "Description",
         "editionDate": "{{date}} at {{time}}",
         "editionTitle": "Edition {{year}} • {{location}}",
         "editionYear": "Edition {{year}}",

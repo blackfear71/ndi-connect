@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Button } from 'react-bootstrap';
 import { CgSandClock } from 'react-icons/cg';
-import { FaFlagCheckered, FaScroll, FaTrashCan, FaWandMagicSparkles } from 'react-icons/fa6';
+import { FaFlagCheckered, FaScroll, FaStar, FaTrashCan, FaWandMagicSparkles } from 'react-icons/fa6';
 import { IoInformationCircleOutline } from 'react-icons/io5';
 
 import { ProgressCard, TableCard, TextCard } from '../../../components/ui';
@@ -133,7 +133,12 @@ const EditionAbout = ({ rights, edition, onOpen, onConfirm, isSubmitting }) => {
                     />
 
                     {/* Thème */}
-                    {edition.theme && <TextCard icon={<FaScroll size={18} />} title={t('edition.theme')} text={edition.theme} />}
+                    {edition.theme && <TextCard icon={<FaStar size={18} />} title={t('edition.theme')} text={edition.theme} />}
+
+                    {/* Description  */}
+                    {edition.description && (
+                        <TextCard icon={<FaScroll size={18} />} title={t('edition.description')} text={edition.description} />
+                    )}
 
                     {/* Défi */}
                     {edition.challenge && (

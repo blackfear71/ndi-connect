@@ -109,6 +109,7 @@ class EditionsService
             endDate: $dataEdition->endDate,
             picture: $picture,
             theme: $dataEdition->theme,
+            description: $dataEdition->description,
             challenge: $dataEdition->challenge
         );
     }
@@ -181,6 +182,7 @@ class EditionsService
             endDate: $endDate,
             picture: $picture,
             theme: $data->theme !== null ? trim($data->theme) : null,
+            description: $data->description !== null ? trim($data->description) : null,
             challenge: $data->challenge !== null ? trim($data->challenge) : null,
             createdBy: $userId
         );
@@ -219,6 +221,7 @@ class EditionsService
             endDate: $endDate,
             picture: $picture,
             theme: $data->theme !== null ? trim($data->theme) : null,
+            description: $data->description !== null ? trim($data->description) : null,
             challenge: $data->challenge !== null ? trim($data->challenge) : null,
             updatedBy: $userId
         );

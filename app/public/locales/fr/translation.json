@@ -106,6 +106,7 @@
         "deleteGift": "Voulez-vous vraiment supprimer le cadeau \"{{name}}\" ?",
         "deletePlayer": "Voulez-vous vraiment supprimer le participant \"{{name}}\" ?",
         "deleteReward": "Voulez-vous vraiment supprimer le cadeau \"{{gift}}\" du participant \"{{player}}\" ?",
+        "description": "Description",
         "editionDate": "{{date}} à {{time}}",
         "editionTitle": "Edition {{year}} • {{location}}",
         "editionYear": "Edition {{year}}",

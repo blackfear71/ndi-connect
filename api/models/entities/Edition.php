@@ -15,6 +15,7 @@ class Edition
         public readonly \DateTimeImmutable  $endDate     = new DateTimeImmutable(),
         public readonly ?string             $picture     = null,
         public readonly ?string             $theme       = null,
+        public readonly ?string             $description = null,
         public readonly ?string             $challenge   = null,
         public readonly int                 $playerCount = 0,
         public readonly \DateTimeImmutable  $createdAt   = new DateTimeImmutable(),
