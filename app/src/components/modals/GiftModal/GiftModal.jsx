@@ -7,10 +7,8 @@ import { GiCardboardBox } from 'react-icons/gi';
 import { GrMoney } from 'react-icons/gr';
 import { IoGiftSharp } from 'react-icons/io5';
 
-import { TextInput } from '../../../components/inputs';
+import { IncrementInput, TextInput } from '../../../components/inputs';
 import { Message, SpinnerButton } from '../../../components/shared';
-
-import { REGEX_DIGITS_ONLY } from '../../../utils/helpers/regexHelper';
 
 import { EnumAction } from '../../../enums';
 
@@ -40,19 +38,6 @@ const GiftModal = ({ gift, formData, modalOptions, setModalOptions, onClose, isS
      */
     const setModalMessage = (message) => {
         setModalOptions((prev) => ({ ...prev, message: message }));
-    };
-
-    /**
-     * Met à jour le formulaire à la saisie d'un numérique
-     * @param {*} e Evènement
-     */
-    const handleChangeNumeric = (e) => {
-        // Autorise uniquement les chiffres
-        const { name, value } = e.target;
-
-        if (REGEX_DIGITS_ONLY.test(value)) {
-            formData.setValues((prev) => ({ ...prev, [name]: value }));
-        }
     };
 
     return (
@@ -114,32 +99,24 @@ const GiftModal = ({ gift, formData, modalOptions, setModalOptions, onClose, isS
                                 />
 
                                 {/* Valeur */}
-                                <TextInput
+                                <IncrementInput
                                     title={t('edition.value')}
                                     icon={<GrMoney />}
                                     name="value"
-                                    placeholder={t('edition.value')}
                                     value={formData.values.value}
-                                    onChange={handleChangeNumeric}
+                                    onChange={(value) => formData.setFieldValue('value', value)}
                                     error={formData.submitCount > 0 && formData.errors.value}
-                                    maxLength={10}
-                                    inputMode={'numeric'}
-                                    pattern={'[0-9]*'}
                                     required={true}
                                 />
 
                                 {/* Quantité */}
-                                <TextInput
+                                <IncrementInput
                                     title={t('edition.quantity')}
                                     icon={<GiCardboardBox />}
                                     name="quantity"
-                                    placeholder={t('edition.quantity')}
                                     value={formData.values.quantity}
-                                    onChange={handleChangeNumeric}
+                                    onChange={(value) => formData.setFieldValue('quantity', value)}
                                     error={formData.submitCount > 0 && formData.errors.quantity}
-                                    maxLength={10}
-                                    inputMode={'numeric'}
-                                    pattern={'[0-9]*'}
                                     required={true}
                                 />
                             </div>

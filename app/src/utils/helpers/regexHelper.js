@@ -13,3 +13,6 @@ export const REGEX_EDGE_DASHES = /^-+|-+$/g;
 
 // Chiffres uniquement (ou chaîne vide)
 export const REGEX_DIGITS_ONLY = /^\d*$/;
+
+// Chiffres avec signe moins facultatif (ou chaîne vide)
+export const REGEX_SIGNED_DIGITS = /^-?\d*$/;

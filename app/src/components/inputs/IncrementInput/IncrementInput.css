@@ -26,4 +26,5 @@
 
 .increment-input-value.is-invalid {
     border: 1.5px solid var(--bs-danger) !important;
+    padding-right: 0.75rem;
 }

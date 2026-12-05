@@ -42,8 +42,8 @@ const initialEditionValues = {
 const initialGiftValues = {
     id: null,
     name: '',
-    value: '',
-    quantity: ''
+    value: 0,
+    quantity: 0
 };
 const initialPlayerValues = {
     id: null,
@@ -711,7 +711,7 @@ const Edition = () => {
                 subscriptionPlayers = playersService.updatePlayer(values.id, {
                     name: values.name,
                     points: values.points,
-                    giveaway: values.giveaway,
+                    giveaway: values.giveaway || 0,
                     giveawayPlayerId: values.giveawayPlayerId
                 });
                 break;

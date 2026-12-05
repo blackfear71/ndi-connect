@@ -57,76 +57,6 @@ const PlayerModal = ({ rights, player, players, formData, modalOptions, setModal
     };
 
     /**
-     * Met à jour le formulaire à la saisie d'un numérique
-     * @param {*} action Action à réaliser
-     */
-    const handleChangePoints = (action) => {
-        // Ajoute ou retire des points selon les droits
-        switch (action) {
-            case 'add':
-                formData.setValues((prev) => {
-                    const currentDelta = Number.parseInt(prev.points) || 0;
-                    const nextDelta = currentDelta < 0 && !rights.isSuperAdmin ? 0 : currentDelta + 1;
-
-                    return {
-                        ...prev,
-                        points: nextDelta
-                    };
-                });
-                break;
-            case 'remove':
-                formData.setValues((prev) => {
-                    const currentDelta = Number.parseInt(prev.points) || 0;
-                    let nextDelta;
-
-                    if (rights.isSuperAdmin) {
-                        // SUPERADMIN : peut aller en négatif, limité par les points du joueur
-                        nextDelta = player ? Math.max(-player.points, currentDelta - 1) : Math.max(0, currentDelta - 1);
-                    } else {
-                        // Autres : jamais en dessous de 0
-                        nextDelta = Math.max(0, currentDelta - 1);
-                    }
-
-                    return {
-                        ...prev,
-                        points: nextDelta
-                    };
-                });
-                break;
-        }
-    };
-
-    /**
-     * Met à jour le formulaire à la saisie d'un numérique
-     * @param {*} action Action à réaliser
-     */
-    const handleChangeGiveaway = (action) => {
-        // Donne des points à un autre participant
-        switch (action) {
-            case 'add':
-                formData.setValues((prev) => {
-                    const currentGiveaway = Number.parseInt(prev.giveaway) || 0;
-
-                    return {
-                        ...prev,
-                        giveaway: currentGiveaway >= player.points ? currentGiveaway : currentGiveaway + 1
-                    };
-                });
-                break;
-            case 'remove':
-                formData.setValues((prev) => {
-                    const currentGiveaway = Number.parseInt(prev.giveaway) || 0;
-
-                    return {
-                        ...prev,
-                        giveaway: currentGiveaway <= 0 ? 0 : currentGiveaway - 1
-                    };
-                });
-                break;
-        }
-    };
-
-    /**
      * Met à jour le formulaire à la sélection du participant à qui donner des points
      * @param {*} e Evènement
      */
@@ -268,8 +198,8 @@ const PlayerModal = ({ rights, player, players, formData, modalOptions, setModal
                                     icon={<GiTwoCoins />}
                                     name={'points'}
                                     value={formData.values.points}
-                                    onChangeDown={() => handleChangePoints('remove')}
-                                    onChangeUp={() => handleChangePoints('add')}
+                                    min={rights.isSuperAdmin && player ? -player.points : 0}
+                                    onChange={(value) => formData.setFieldValue('points', value)}
                                     error={formData.submitCount > 0 && formData.errors.points}
                                 />
                             </div>
@@ -296,8 +226,8 @@ const PlayerModal = ({ rights, player, players, formData, modalOptions, setModal
                                         icon={<FaPeopleArrows />}
                                         name={'giftGiveaway'}
                                         value={formData.values.giveaway}
-                                        onChangeDown={() => handleChangeGiveaway('remove')}
-                                        onChangeUp={() => handleChangeGiveaway('add')}
+                                        max={player.points}
+                                        onChange={(value) => formData.setFieldValue('giveaway', value)}
                                         error={formData.submitCount > 0 && formData.errors.giveaway}
                                     />
                                 </div>

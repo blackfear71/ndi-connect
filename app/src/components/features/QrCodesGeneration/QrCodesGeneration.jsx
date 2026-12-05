@@ -30,17 +30,6 @@ const QrCodesGeneration = ({ formData, editions, generatedItems, onOpenQrCode, o
     };
 
     /**
-     * Met à jour le nombre de QR codes (entre 0 et le maximum autorisé)
-     * @param {*} step Incrément (positif ou négatif)
-     */
-    const handleChangeQrCodesCount = (step) => {
-        formData.setValues((prev) => ({
-            ...prev,
-            qrCodesCount: Math.min(MAX_QR_CODES_COUNT, Math.max(0, (Number.parseInt(prev.qrCodesCount) || 0) + step))
-        }));
-    };
-
-    /**
      * Renvoie une liste d'éditions sélectionnables
      */
     const getEditionOptions = () => {
@@ -78,8 +67,8 @@ const QrCodesGeneration = ({ formData, editions, generatedItems, onOpenQrCode, o
                                     icon={<PiHashBold />}
                                     name="qrCodesCount"
                                     value={formData.values.qrCodesCount}
-                                    onChangeDown={() => handleChangeQrCodesCount(-1)}
-                                    onChangeUp={() => handleChangeQrCodesCount(1)}
+                                    max={MAX_QR_CODES_COUNT}
+                                    onChange={(value) => formData.setFieldValue('qrCodesCount', value)}
                                     error={formData.submitCount > 0 && formData.errors.qrCodesCount}
                                     required={true}
                                 />
