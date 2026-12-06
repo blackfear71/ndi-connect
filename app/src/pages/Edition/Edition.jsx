@@ -106,9 +106,10 @@ const Edition = () => {
     });
     const [modalOptionsQrCode, setModalOptionsQrCode] = useState({
         url: null,
+        action: null,
         text1: null,
         text2: null,
-        action: null,
+        badge: null,
         isOpen: false
     });
     const [modalOptionsReward, setModalOptionsReward] = useState({
@@ -535,19 +536,39 @@ const Edition = () => {
     /**
      * Ouverture/fermeture de la modale du QR Code
      * @param {*} url URL encodée dans le QR code (édition ou participant)
+     * @param {*} action Bouton d'action { icon, label, data } affiché sous le QR code
      * @param {*} text1 Texte principal affiché sous le QR code
      * @param {*} text2 Texte secondaire affiché sous le texte principal
-     * @param {*} action Bouton d'action { icon, label, data } affiché sous le QR code (non utilisé sur cette page)
+     * @param {*} badge Badge affiché sous le texte
      */
-    const openCloseQrCodeModal = (url = null, text1 = null, text2 = null, action = null) => {
+    const openCloseQrCodeModal = (url = null, action = null, text1 = null, text2 = null, badge = null) => {
         // Ouverture ou fermeture
         setModalOptionsQrCode((prev) => ({
             url: url,
+            action: action,
             text1: text1,
             text2: text2,
-            action: action,
+            badge: badge,
             isOpen: !prev.isOpen
         }));
+    };
+
+    /**
+     * Ouvre la modale du QR code de l'édition
+     */
+    const handleOpenEditionQrCode = () => {
+        openCloseQrCodeModal(
+            editionUrl,
+            null,
+            t('edition.editionYear', { year: new Date(edition.startDate).getFullYear() }),
+            edition.location,
+            edition.theme
+                ? {
+                      icon: <FaStar size={16} />,
+                      label: edition.theme
+                  }
+                : null
+        );
     };
 
     /**
@@ -559,8 +580,10 @@ const Edition = () => {
         closeModal();
         openCloseQrCodeModal(
             getCardUrl(edition.id, player.cardCode),
+            null,
             player.name,
-            t(player.points === 1 ? 'edition.countPoint' : 'edition.countPoints', { count: player.points })
+            t(player.points === 1 ? 'edition.countPoint' : 'edition.countPoints', { count: player.points }),
+            null
         );
     };
 
@@ -1202,17 +1225,7 @@ const Edition = () => {
                                     </span>
 
                                     {/* QR Code */}
-                                    <Button
-                                        className="edition-title-button"
-                                        onClick={() =>
-                                            openCloseQrCodeModal(
-                                                editionUrl,
-                                                t('edition.editionYear', { year: new Date(edition.startDate).getFullYear() }),
-                                                edition.location
-                                            )
-                                        }
-                                        disabled={isSubmitting}
-                                    >
+                                    <Button className="edition-title-button" onClick={handleOpenEditionQrCode} disabled={isSubmitting}>
                                         <LuQrCode size={30} />
                                     </Button>
                                 </h1>
@@ -1323,7 +1336,7 @@ const Edition = () => {
                                 {edition && modalOptionsQrCode.isOpen && modalOptionsQrCode.url && (
                                     <QrCodeModal
                                         modalOptions={modalOptionsQrCode}
-                                        onClose={() => openCloseQrCodeModal()}
+                                        onClose={openCloseQrCodeModal}
                                         isSubmitting={isSubmitting}
                                     />
                                 )}

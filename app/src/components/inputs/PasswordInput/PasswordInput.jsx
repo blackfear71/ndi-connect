@@ -54,11 +54,7 @@ const PasswordInput = ({ title, icon, name, ref, placeholder, value, onChange, e
                             isInvalid={!!error}
                         />
 
-                        <Button
-                            onClick={() => toggleVisibility()}
-                            tabIndex={-1}
-                            className="d-flex align-items-center password-input-button"
-                        >
+                        <Button onClick={toggleVisibility} tabIndex={-1} className="d-flex align-items-center password-input-button">
                             {showPassword ? <FaEyeSlash /> : <FaEye />}
                         </Button>
 

@@ -58,9 +58,9 @@ const QrCodes = () => {
     });
     const [modalOptionsQrCode, setModalOptionsQrCode] = useState({
         url: null,
+        action: null,
         text1: null,
         text2: null,
-        action: null,
         isOpen: false,
         message: null
     });
@@ -170,17 +170,19 @@ const QrCodes = () => {
     /**
      * Ouverture/fermeture de la modale du QR Code
      * @param {*} url URL encodée dans le QR code
+     * @param {*} action Bouton d'action { icon, label, data } affiché sous le QR code
      * @param {*} text1 Texte principal affiché sous le QR code
      * @param {*} text2 Texte secondaire affiché sous le texte principal
-     * @param {*} action Bouton d'action { icon, label, data } affiché sous le QR code (data est transmis à onAction au clic)
+     * @param {*} badge Badge affiché sous le texte
      */
-    const openCloseQrCodeModal = (url = null, text1 = null, text2 = null, action = null) => {
+    const openCloseQrCodeModal = (url = null, action = null, text1 = null, text2 = null, badge = null) => {
         // Ouverture ou fermeture
         setModalOptionsQrCode((prev) => ({
             url: url,
+            action: action,
             text1: text1,
             text2: text2,
-            action: action,
+            badge: badge,
             isOpen: !prev.isOpen,
             message: null
         }));
@@ -191,11 +193,17 @@ const QrCodes = () => {
      * @param {*} item QR code (code et url)
      */
     const handleOpenQrCode = (item) => {
-        openCloseQrCodeModal(item.url, null, null, {
-            icon: <FaDownload size={18} />,
-            label: t('qrCodes.download'),
-            data: item
-        });
+        openCloseQrCodeModal(
+            item.url,
+            {
+                icon: <FaDownload size={18} />,
+                label: t('qrCodes.download'),
+                data: item
+            },
+            null,
+            null,
+            null
+        );
     };
 
     /**
@@ -423,7 +431,7 @@ const QrCodes = () => {
                             modalOptions={modalOptionsQrCode}
                             setModalOptions={setModalOptionsQrCode}
                             onAction={handleDownload}
-                            onClose={() => openCloseQrCodeModal()}
+                            onClose={openCloseQrCodeModal}
                             isSubmitting={isSubmitting}
                         />
                     )}

@@ -20,3 +20,20 @@
     font-weight: 400;
     color: var(--color-text-secondary);
 }
+
+.qr-code-modal-badge {
+    width: fit-content;
+    max-width: 80%;
+    line-height: 1.5;
+    background-color: var(--color-bg-secondary);
+    backdrop-filter: blur(4px);
+    color: var(--color-text-white);
+    font-size: medium;
+    font-weight: 600;
+    padding: 4px 10px;
+}
+
+.qr-code-modal-badge svg {
+    flex-shrink: 0;
+    color: var(--color-bg-icon);
+}

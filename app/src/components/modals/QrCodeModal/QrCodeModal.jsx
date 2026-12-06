@@ -20,6 +20,7 @@ const QrCodeModal = ({ modalOptions, setModalOptions, onAction, onClose, isSubmi
     // Constantes
     const hasAction = !!modalOptions.action;
     const hasTexts = !!(modalOptions.text1 || modalOptions.text2);
+    const hasBadge = !!modalOptions.badge;
 
     /**
      * Définit le message affiché
@@ -41,7 +42,7 @@ const QrCodeModal = ({ modalOptions, setModalOptions, onAction, onClose, isSubmi
             <Modal.Body className="d-flex justify-content-center">
                 {/* QR Code */}
                 <div className="p-2 modal-group">
-                    <div className="d-flex flex-column align-items-center gap-3 modal-group-content">
+                    <div className="d-flex flex-column align-items-center gap-2 modal-group-content">
                         <QRCodeSVG
                             className="p-3 qr-code-modal-code"
                             value={modalOptions.url}
@@ -77,8 +78,16 @@ const QrCodeModal = ({ modalOptions, setModalOptions, onAction, onClose, isSubmi
                             </div>
                         )}
 
+                        {/* Badge */}
+                        {hasBadge && (
+                            <div className="d-flex align-items-center gap-2 rounded qr-code-modal-badge">
+                                {modalOptions.badge.icon}
+                                {modalOptions.badge.label}
+                            </div>
+                        )}
+
                         {/* Texte par défaut */}
-                        {!hasAction && !hasTexts && <div className="qr-code-modal-text">{t('edition.scanMe')}</div>}
+                        {!hasAction && !hasTexts && !hasBadge && <div className="qr-code-modal-text">{t('edition.scanMe')}</div>}
                     </div>
                 </div>
             </Modal.Body>
@@ -99,7 +108,7 @@ const QrCodeModal = ({ modalOptions, setModalOptions, onAction, onClose, isSubmi
 
                 {/* Boutons d'action */}
                 <div className="gap-2 modal-footer-actions">
-                    <Button type="button" variant="outline-text-action" onClick={() => onClose()} disabled={isSubmitting}>
+                    <Button type="button" variant="outline-text-action" onClick={onClose} disabled={isSubmitting}>
                         {t('common.close')}
                     </Button>
                 </div>

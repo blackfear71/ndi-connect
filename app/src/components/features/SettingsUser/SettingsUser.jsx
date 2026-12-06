@@ -29,7 +29,7 @@ const SettingsUser = ({ user, onOpen, isSubmitting }) => {
                     tooltip={t('settings.password')}
                     content={<HiKey className="svg-large" color={isSubmitting ? 'gray' : 'white'} />}
                     className="settings-item-button"
-                    onClick={() => onOpen()}
+                    onClick={onOpen}
                     isSubmitting={isSubmitting}
                 />
             </div>
