@@ -71,6 +71,18 @@
     border-top: 2px solid var(--color-border-primary);
 }
 
+.edition-sort {
+    background-color: var(--color-bg-transparent) !important;
+    border: 2px solid var(--color-border-primary) !important;
+    color: var(--color-bg-white) !important;
+    cursor: pointer;
+}
+
+.edition-sort:hover,
+.edition-sort:active {
+    background-color: var(--color-bg-validate-hover) !important;
+}
+
 .edition-item {
     background-color: var(--color-bg-item);
     border: 1px solid var(--color-border-item);

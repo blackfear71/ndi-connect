@@ -46,21 +46,23 @@ const GiftList = ({ rights, canManageEdition, gifts, title, onOpen, onConfirm, i
      * Cadeaux triés
      */
     const sortedGifts = useMemo(() => {
+        const list = [...(gifts ?? [])];
+
         switch (sortMode) {
             // Tri par valeur
             case 'value':
-                return gifts?.sort((a, b) => (b.value !== a.value ? b.value - a.value : a.name.localeCompare(b.name)));
+                return list.sort((a, b) => (b.value !== a.value ? b.value - a.value : a.name.localeCompare(b.name)));
 
             // Tri par quantité
             case 'quantity':
-                return gifts?.sort((a, b) =>
+                return list.sort((a, b) =>
                     b.remainingQuantity !== a.remainingQuantity ? b.remainingQuantity - a.remainingQuantity : a.name.localeCompare(b.name)
                 );
 
             // Tri par nom (par défaut)
             case 'name':
             default:
-                return gifts?.sort((a, b) => a.name.localeCompare(b.name));
+                return list.sort((a, b) => a.name.localeCompare(b.name));
         }
     }, [gifts, sortMode]);
 
@@ -83,7 +85,7 @@ const GiftList = ({ rights, canManageEdition, gifts, title, onOpen, onConfirm, i
             <div className="d-flex align-items-center justify-content-between gap-2">
                 <div className="d-flex align-items-center gap-2 edition-subtitle">{title}</div>
 
-                <Button className="d-flex align-items-center p-2 gap-2 edition-gifts-sort" onClick={handleToggleSort}>
+                <Button className="d-flex align-items-center p-2 gap-2 edition-sort" onClick={handleToggleSort}>
                     <FaSort size={15} />
                     {sortMode === 'name' && <FaGift size={15} />}
                     {sortMode === 'value' && <GrMoney size={15} />}
@@ -92,7 +94,7 @@ const GiftList = ({ rights, canManageEdition, gifts, title, onOpen, onConfirm, i
             </div>
 
             {/* Liste */}
-            {sortedGifts?.map((g) => (
+            {sortedGifts.map((g) => (
                 <div key={g.id} className="d-flex align-items-center gap-2 p-2 mt-2 edition-item">
                     {/* Icône */}
                     <div

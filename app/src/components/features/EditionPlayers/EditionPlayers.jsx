@@ -33,6 +33,7 @@ const EditionPlayers = ({ rights, canManageEdition, players, onOpenPlayerModal, 
                         rights={rights}
                         canManageEdition={canManageEdition}
                         players={players}
+                        title={t('edition.players')}
                         onConfirm={onConfirm}
                         onOpenPlayerModal={onOpenPlayerModal}
                         onOpenRewardModal={onOpenRewardModal}

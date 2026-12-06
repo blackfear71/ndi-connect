@@ -1,11 +1,10 @@
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from 'react-bootstrap';
 import { IoAddCircleOutline } from 'react-icons/io5';
 
 import { EnumAction } from '../../../enums';
-
-import './EditionGifts.css';
 
 import GiftList from './GiftList/GiftList';
 
@@ -17,8 +16,8 @@ const EditionGifts = ({ rights, canManageEdition, gifts, onOpen, onConfirm, isSu
     const { t } = useTranslation();
 
     // Constantes
-    const availableGifts = gifts?.filter((g) => g.remainingQuantity > 0);
-    const unavailableGifts = gifts?.filter((g) => g.remainingQuantity <= 0);
+    const availableGifts = useMemo(() => gifts?.filter((g) => g.remainingQuantity > 0), [gifts]);
+    const unavailableGifts = useMemo(() => gifts?.filter((g) => g.remainingQuantity <= 0), [gifts]);
 
     return (
         <>
