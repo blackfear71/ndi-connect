@@ -92,7 +92,7 @@ class CardsService
             );
         } else {
             // Edition terminée ou introuvable
-            $endDate = $this->getEditionsService()->getEditionEndDateByType($editionId, 'editions');
+            $endDate = $this->getEditionsService()->getEditionEndDateByTable($editionId, 'editions');
             $isEditionFinished = $endDate === null || new \DateTimeImmutable() > $endDate;
             
             // Si la carte n'existe pas elle est soit libre soit non trouvée

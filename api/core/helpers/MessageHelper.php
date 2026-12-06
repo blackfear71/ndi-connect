@@ -132,7 +132,7 @@ class MessageHelper
         self::ERR_INVALID_START_TIME => ['http' => 400, 'message' => 'Le format de l\'heure de début est invalide'],
 
         // Participants
-        self::ERR_INVALID_POINTS   => ['http' => 400, 'message' => 'Le nombre de points doit être supérieur ou égal à 0'],
+        self::ERR_INVALID_POINTS   => ['http' => 400, 'message' => 'Le nombre de points restants doit être supérieur ou égal à 0'],
         self::ERR_PLAYER_GIVEAWAY  => ['http' => 400, 'message' => 'Le don de points n\'est pas correctement renseigné'],
         self::ERR_PLAYER_NOT_FOUND => ['http' => 404, 'message' => 'Erreur lors de la récupération du participant'],
 

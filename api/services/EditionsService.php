@@ -115,16 +115,16 @@ class EditionsService
     }
 
     /**
-     * Lecture de la date de fin d'une édition par type
+     * Lecture de la date de fin d'une édition selon la table d'origine
      */
-    public function getEditionEndDateByType(int $id, string $table): ?\DateTimeImmutable
+    public function getEditionEndDateByTable(int $id, string $table): ?\DateTimeImmutable
     {
         // Contrôle des données
         if (!$id || !$table) {
             return null;
         }
 
-        // Lecture de la date de fin de l'édition selon le type
+        // Lecture de la date de fin de l'édition selon la table d'origine
         switch ($table) {
             case 'editions':
                 return $this->editionsRepository->getEditionEndDateByEditionId($id);

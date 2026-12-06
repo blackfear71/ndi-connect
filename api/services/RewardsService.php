@@ -176,7 +176,7 @@ class RewardsService
 
         // Edition terminée (sauf SUPERADMIN)
         if ($level !== EnumUserRole::SUPERADMIN->value) {
-            $endDate = $this->getEditionsService()->getEditionEndDateByType($gift->id, 'gifts');
+            $endDate = $this->getEditionsService()->getEditionEndDateByTable($gift->id, 'gifts');
 
             if ($endDate === null || new \DateTimeImmutable() > $endDate) {
                 throw new \RuntimeException(MessageHelper::ERR_EDITION_FINISHED);

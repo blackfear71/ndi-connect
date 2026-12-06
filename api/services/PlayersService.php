@@ -156,11 +156,14 @@ class PlayersService
      */
     public function updatePlayer(int $playerId, UserOutputDTO $user, PlayerInputDTO $data): void
     {
+        // Lecture du participant
+        $currentPlayer = $this->getPlayer($playerId);
+
         // Récupération de l'identifiant édition à partir du participant (pour lier une carte à la bonne édition)
-        $editionId = $data->cardCode !== null ? $this->getPlayer($playerId)->editionId : null;
+        $editionId = $data->cardCode !== null ? $currentPlayer->editionId : null;
 
         // Contrôle des données
-        $this->isValidUpdatePlayerData($playerId, $editionId, $data, $user->level);
+        $this->isValidUpdatePlayerData($playerId, $currentPlayer->points, $editionId, $data, $user->level);
 
         // Construction de l'objet
         $player = new Player(
@@ -280,7 +283,7 @@ class PlayersService
 
         // Edition terminée (sauf SUPERADMIN)
         if ($level !== EnumUserRole::SUPERADMIN->value) {
-            $endDate = $this->getEditionsService()->getEditionEndDateByType($editionId, 'editions');
+            $endDate = $this->getEditionsService()->getEditionEndDateByTable($editionId, 'editions');
 
             if ($endDate === null || new \DateTimeImmutable() > $endDate) {
                 throw new \RuntimeException(MessageHelper::ERR_EDITION_FINISHED);
@@ -296,7 +299,7 @@ class PlayersService
     /**
      * Contrôle des données saisies (modification)
      */
-    private function isValidUpdatePlayerData(int $playerId, ?int $editionId, PlayerInputDTO $data, int $level): void
+    private function isValidUpdatePlayerData(int $playerId, int $currentPoints, ?int $editionId, PlayerInputDTO $data, int $level): void
     {
         // Identifiant participant renseigné
         if (!$playerId) {
@@ -308,8 +311,8 @@ class PlayersService
             throw new \InvalidArgumentException(MessageHelper::ERR_INVALID_NAME);
         }
 
-        // Points positifs (ou SUPERADMIN)
-        if ($level !== EnumUserRole::SUPERADMIN->value && $data->points < 0) {
+        // Solde de points positif après ajout ou retrait
+        if ($currentPoints + $data->points < 0) {
             throw new \InvalidArgumentException(MessageHelper::ERR_INVALID_POINTS);
         }
 
@@ -321,9 +324,14 @@ class PlayersService
             throw new \InvalidArgumentException(MessageHelper::ERR_PLAYER_GIVEAWAY);
         }
 
+        // Solde de points positif après don
+        if ($currentPoints + $data->points - $giveaway < 0) {
+            throw new \InvalidArgumentException(MessageHelper::ERR_INVALID_POINTS);
+        }
+
         // Edition terminée (sauf SUPERADMIN)
         if ($level !== EnumUserRole::SUPERADMIN->value) {
-            $endDate = $this->getEditionsService()->getEditionEndDateByType($playerId, 'players');
+            $endDate = $this->getEditionsService()->getEditionEndDateByTable($playerId, 'players');
 
             if ($endDate === null || new \DateTimeImmutable() > $endDate) {
                 throw new \RuntimeException(MessageHelper::ERR_EDITION_FINISHED);

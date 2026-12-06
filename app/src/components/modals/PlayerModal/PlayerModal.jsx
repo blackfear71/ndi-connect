@@ -16,7 +16,7 @@ import { EnumAction } from '../../../enums';
 /**
  * Modale participant
  */
-const PlayerModal = ({ rights, player, players, formData, modalOptions, setModalOptions, onClose, onOpenQrCode, isSubmitting }) => {
+const PlayerModal = ({ player, players, formData, modalOptions, setModalOptions, onClose, onOpenQrCode, isSubmitting }) => {
     // Traductions
     const { t } = useTranslation();
 
@@ -198,7 +198,7 @@ const PlayerModal = ({ rights, player, players, formData, modalOptions, setModal
                                     icon={<GiTwoCoins />}
                                     name={'points'}
                                     value={formData.values.points}
-                                    min={rights.isSuperAdmin && player ? -player.points : 0}
+                                    min={player ? -player.points : 0}
                                     onChange={(value) => formData.setFieldValue('points', value)}
                                     error={formData.submitCount > 0 && formData.errors.points}
                                 />

@@ -209,7 +209,7 @@ class GiftsService
 
         // Edition terminée (sauf SUPERADMIN)
         if ($level !== EnumUserRole::SUPERADMIN->value) {
-            $endDate = $this->getEditionsService()->getEditionEndDateByType($editionId, 'editions');
+            $endDate = $this->getEditionsService()->getEditionEndDateByTable($editionId, 'editions');
 
             if ($endDate === null || new \DateTimeImmutable() > $endDate) {
                 throw new \RuntimeException(MessageHelper::ERR_EDITION_FINISHED);
@@ -246,7 +246,7 @@ class GiftsService
 
         // Edition terminée (sauf SUPERADMIN)
         if ($level !== EnumUserRole::SUPERADMIN->value) {
-            $endDate = $this->getEditionsService()->getEditionEndDateByType($giftId, 'gifts');
+            $endDate = $this->getEditionsService()->getEditionEndDateByTable($giftId, 'gifts');
 
             if ($endDate === null || new \DateTimeImmutable() > $endDate) {
                 throw new \RuntimeException(MessageHelper::ERR_EDITION_FINISHED);

@@ -191,10 +191,7 @@ const Edition = () => {
             points: Yup.number()
                 .typeError('errors.invalidPoints')
                 .required('errors.invalidPoints')
-                .min(
-                    !rights.isSuperAdmin || modalOptionsPlayer.action === EnumAction.CREATE ? 0 : -currentPlayer?.points,
-                    'errors.invalidPoints'
-                ),
+                .min(modalOptionsPlayer.action === EnumAction.CREATE ? 0 : -currentPlayer?.points, 'errors.invalidPoints'),
             ...(modalOptionsPlayer.action === EnumAction.UPDATE && {
                 giveaway: Yup.number()
                     .nullable()
@@ -219,7 +216,7 @@ const Edition = () => {
                     })
             })
         });
-    }, [modalOptionsPlayer.playerId, modalOptionsPlayer.action, modalOptionsPlayer.cardCode, players, rights]);
+    }, [modalOptionsPlayer.playerId, modalOptionsPlayer.action, modalOptionsPlayer.cardCode, players]);
 
     /**
      * Schéma de validation Yup des récompenses
@@ -1303,7 +1300,6 @@ const Edition = () => {
                                 {/* Modale de création/modification de participant */}
                                 {canManageEdition && formPlayer && modalOptionsPlayer.isOpen && (
                                     <PlayerModal
-                                        rights={rights}
                                         player={players.find((p) => p.id === modalOptionsPlayer.playerId)}
                                         players={players}
                                         formData={formPlayer}
