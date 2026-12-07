@@ -75,7 +75,7 @@ const QrCodes = () => {
 
     // Constantes
     const generationEditions = editions
-        .filter((e) => new Date(e.endDate) >= new Date())
+        .filter((e) => rights.isSuperAdmin || new Date(e.endDate) >= new Date())
         .sort((a, b) => new Date(b.startDate) - new Date(a.startDate) || a.location.localeCompare(b.location));
     const managementEditions = [...editions].sort(
         (a, b) => new Date(b.startDate) - new Date(a.startDate) || a.location.localeCompare(b.location)
