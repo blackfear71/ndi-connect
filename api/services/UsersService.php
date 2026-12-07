@@ -74,7 +74,7 @@ class UsersService
         $this->isValidConnectionData($data);
 
         // Récupération de l'utilisateur pour vérifier le mot de passe
-        $user = $this->usersRepository->getActiveUserDataByLogin($data->login);
+        $user = $this->usersRepository->getActiveUserDataByLogin(trim($data->login));
 
         if (!$user) {
             throw new \RuntimeException(MessageHelper::ERR_USER_NOT_FOUND);
@@ -95,8 +95,8 @@ class UsersService
         // Récupération des données utilisateur
         return new UserOutputDTO(
             id: $user->id,
-            login: trim($user->login),
-            token: trim($token),
+            login: $user->login,
+            token: $token,
             level: $user->level
         );
     }
@@ -135,7 +135,7 @@ class UsersService
         // Construction de l'objet
         $user = new User(
             login: trim($data->login),
-            password: password_hash(trim($data->password), PASSWORD_DEFAULT),
+            password: password_hash($data->password, PASSWORD_DEFAULT),
             level: $data->level,
             createdBy: $userId
         );
@@ -277,21 +277,22 @@ class UsersService
      */
     private function isValidCreateUserData(UserInputDTO $data): void
     {
-        $password = trim($data->password);
-        $confirmPassword = trim($data->confirmPassword);
+        $login = trim($data->login);
+        $password = $data->password;
+        $confirmPassword = $data->confirmPassword;
 
         // Login renseigné
-        if (trim($data->login) === '') {
+        if ($login === '') {
             throw new \InvalidArgumentException(MessageHelper::ERR_INVALID_ID);
         }
 
         // Login existant
-        if (!$this->usersRepository->checkLoginAvailable($data->login)) {
+        if (!$this->usersRepository->checkLoginAvailable($login)) {
             throw new WarningException(MessageHelper::WRN_USER_EXISTS);
         }
 
         // Niveau renseigné
-        if (!$data->level === null) {
+        if ($data->level === null) {
             throw new \InvalidArgumentException(MessageHelper::ERR_INVALID_LEVEL);
         }
 
@@ -301,7 +302,7 @@ class UsersService
         }
 
         // Mot de passe renseigné
-        if ($password === '' || $confirmPassword === '') {
+        if (trim($password) === '' || trim($confirmPassword) === '') {
             throw new \InvalidArgumentException(MessageHelper::ERR_INVALID_PASSWORD);
         }
 
@@ -353,9 +354,9 @@ class UsersService
      */
     private function isValidPasswordData(int $userId, UserInputDTO $data): void
     {
-        $oldPassword = trim($data->oldPassword);
-        $newPassword = trim($data->password);
-        $confirmPassword = trim($data->confirmPassword);
+        $oldPassword = $data->oldPassword;
+        $newPassword = $data->password;
+        $confirmPassword = $data->confirmPassword;
 
         // Identifiant renseigné
         if (!$userId) {
@@ -363,7 +364,7 @@ class UsersService
         }
 
         // Mot de passe renseigné
-        if ($oldPassword === '' || $newPassword === '' || $confirmPassword === '') {
+        if (trim($oldPassword) === '' || trim($newPassword) === '' || trim($confirmPassword) === '') {
             throw new \InvalidArgumentException(MessageHelper::ERR_INVALID_PASSWORD);
         }
 
