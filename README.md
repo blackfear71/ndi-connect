@@ -130,7 +130,7 @@ php -r "echo password_hash('MotDePasseProvisoire', PASSWORD_DEFAULT);"
 
 ```sql
 INSERT INTO users (login, password, level, created_at, created_by, is_active)
-VALUES ('admin', '<hash généré>', 1, NOW(), 0, 1);
+VALUES ('admin', '<hash généré>', 2, NOW(), 0, 1);
 
 UPDATE users SET created_by = id WHERE login = 'admin';
 ```
